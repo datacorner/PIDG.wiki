@@ -1,1 +1,1 @@
-architecture
+![High level Architecture](https://github.com/datacorner/pyBPPIBridge/blob/main/schema.png)
