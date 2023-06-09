@@ -1,5 +1,5 @@
 * [Python 3.10.x minimum](https://www.python.org/downloads/release/python-3100)
-* Python library: Several Python packages are necessary, to install them just execute the command below
+* Python library: Several Python packages are necessary (they are all listed [here](https://github.com/datacorner/pyBPPIBridge/blob/main/requirements.txt)), to install them just execute the command below
 ```
 pip install -r requirements.txt
 ```
