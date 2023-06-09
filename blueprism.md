@@ -23,10 +23,130 @@ Launch the program in the shell (windows or linux) command line like this:
 $ python3 bppibridge.py -sourcetype blueprism -configfile {config.ini} [-fromdate YYYY-MM-DD HH:MM:SS] [-todate YYYY-MM-DD HH:MM:SS]
 ```
 
-# Configuration
-## Configuring BPPI
-See § [BPPI Configuration](bppiconfig.md)
-## Configure the Blue Prism Repository access
-## Delta vs Full load
-## Selecting the stages to import
+# High level architecture
+The solution can be installed anywhere and just need:
+* To have access via ODBC to the Blue Prism Repository
+* To have access to the BPPI server (via its own REST APIs)
+* To have Python 3.10.* installed with the needed packages
 
+![Architecture](img/bparchitecture.png)
+# Configuration
+The Bridge's configuration can be done in several steps:
+## BPPI
+It's mandatory to create a Data Source in the BPPI Repository. At the end of this processus, BPPI provides a token needed for the configuration file.
+
+See § [BPPI Configuration](bppiconfig.md)
+
+## Blue Prism Repository access
+The Bridge must get access to some Blue Prism Repository tables:
+  * **BPASession**
+  * **BPAResource** 
+  * **BPASessionLog_NonUnicode** or **BPASessionLog_Unicode**
+the SQL Server credentials are obviously mandatory, but it's important to ensure to have the read access privilege to those tables.
+
+## The configuration file (ini)
+Before using the bridge it's mandatory to create a configuration file. This configuration files is at the INI format (with sections and entries).
+### The Blue Prism Repository Access 
+This access is done via a SQL Server ODBC Connection string.
+Fill out the **[database]** section like this:
+Only two entries are necessary:
+* **connections** specifies the ODBC connection String
+* **query** specifies the query template to use to query the Blue Prism Repository. don't change it except if you're really sure of what you're doing (at your own risk).
+```
+[database]
+connectionstring=DRIVER={ODBC Driver 18 for SQL Server};SERVER={server Name}\{DB Instance};DATABASE={DB Name};UID={Username};PWD={Password};ENCRYPT=No
+# filename which contains the SQL query 
+query=bplogs.sql
+```
+### Blue Prism
+it's possible to configure the way the bridge will gather and manage the Blue Prism logs just by managing theses entries into the **[blueprism]** section:
+* **processname** Specifies the Process Name (only one Process can be investigated currently)
+* **parameters** Here you can put the name of the parameters to gather from the BP log files (into the xmlattributes field). These parameters are in fact the variables which are managed by Blue Prism while executing the Blue Prism Process. Just put a list of those variables separated by a comma.
+* **stagetypefilters** Your can list here (separated by a comma) all the stages types (by using their code) you want to filter out. Some example here :
+    * 1 (always remove this one)
+    * 2 -> Action
+    * 4, 65536 -> Decision
+    * 8 -> Calculation
+    * 536870912 -> Multi Calculation
+    * 128 -> Call page
+    * 1024, 262144 -> Start
+    * 2048 -> End
+    * 131072 -> Writer
+    * 262144 -> Navigate
+    * 4194304 -> Wait
+    * 16777216 -> Alert
+    * 33554432 -> Exception
+* **includevbo** (yes/no) Include or not (yes/no) the VBO logs. If no only the Blue Process logs are collected.
+* **unicode** Indicates if we query the Unicode log table or not.
+* **startendfilter** (yes/no) Only keep the Start and End stages in the main Process page (remove all the other Start & End stages in the VBOs and other pages)
+* **mainprocesspage** if startendfilter=yes, this contains the name of the main Process page (by default Main Page)
+* **delta** (yes/no) delta load activated, if no -> full load
+* **deltafile** file where the latest timestamp load is saved (for the delta load only)
+
+*Configuration example:*
+```
+[blueprism]
+processname=IFA Application Process
+parameters=Customer Number,Product,Investment,Deposit,Reason Text
+stagetypefilters=1,4,65536,8,536870912
+includevbo=yes
+unicode=no
+startendfilter=yes
+mainprocesspage=Main Page
+delta=yes
+deltafile=delta.tag
+```
+
+### BPPI Access
+The BPPI APIs needs also some configuration. Those entries must be specified in the **[bppi]** section:
+* **url** Specifies the BPPI URL (Note, please don't put the last slash at the end of the url)
+* **token** this token is delivered after configuring the BPPI Datasource (Cf. [BPPI Configuration](bppiconfig.md))
+* **table** This contains the name of the Repository Table that is already created in the BPPI Repository (if it does exists yet, this table will be created at the first load).
+* **todos** (yes/no) Launch the TO DO in BPPI
+* **todolist** Contains a list of BPPI To do to execute after loading the data (the to do needs to be separated by a comma)
+```
+[bppi]
+url=https://mybbpiserver.com
+token=******
+table=IFA_BP_Logs
+todos=yes
+todolist=TODO_IFA_BP_Logs
+```
+
+### Log configuration
+It's also possible to configure the way the application logs/trace is managed.
+* **logfolder** Specifies the Log file location (with a slash at the end)
+* **logfilename** Specifies the Log file name
+* **loglevel** (DEBUG|INFO|WARNING|ERROR) Log trace level 
+* **logformat** Log Format (Python format), use a %% to escape the % sign (% is the only character that needs to be escaped) ([see the Python reference](https://docs.python.org/3/library/logging.html))
+```
+[other]
+logfolder=C:\...\Demo\BP Logs\IFA (No Bulk)\
+logfilename=bppi-bridge.log
+loglevel=DEBUG
+logformat=%%(asctime)s|%%(name)s|%%(levelname)s|%%(message)s
+```
+
+### Event management (filtering or renaming)
+The solutions also enables to make some changes in the stages names and also filter out some of them by using their name. 
+
+To make that possible it's possible to provide a table (in a csv file) with only two columns:
+* First columns contains the name of the real stage name. The format must respect this norm : *{VBO|PROC}/{Process or Object Name}/{Process Page or VBO Action}/{Stage name}*
+    * **{VBO|PROC}** means the stage comes from a VBO or a Blue Prism Process
+    * **{Process or Object Name}** Process or Object name
+    * **{Process Page or VBO Action}**: Process Page (tab) or Object/VBO Action
+    * **{Stage name}** Stage Name
+* Second columns contains:
+    * The new name (that will appear in BPPI) if there's something filled out
+    * if nothing, this stage name is simply removed
+
+in the **[events]** section, you must specify then:
+* **map** (yes|no) if you want this mapping/filtering to happen or not
+* **maptable** filename with the above table
+
+```
+[events]
+# Map the event names in the source dataset with a event map file (CSV file with two columns)
+map=no
+maptable=./test/evtmap.csv
+```
