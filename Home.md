@@ -7,9 +7,9 @@ This is the menu of this documentation/wiki:
 * [Architecture](https://github.com/datacorner/pyBPPIBridge/wiki/Architecture)
 * [Requirements](https://github.com/datacorner/pyBPPIBridge/wiki/Requirements)
 * [Global Configuration](Global-configuration)
-* [Gathering logs from the Blue Prism](Blue-Prism) (Can gather all the session logs for a specified process)
+* [Gathering logs from the Blue Prism](Blue-Prism)
 * [Importing External CSV file](CSV-File.md)
-* Importing External Excel Spreadsheet (xls, xlsx, xlsm, xlsb, odf, ods and odt)
-* Importing External XES File
-* Collecting data from ODBC Data Sources (checked with SQL Server) by using an configurable SQL query
-* Gathering SAP Table data via SAP RFC
+* [Importing External Excel Spreadsheet](Excel-File.md)
+* [Importing External XES File](XES-File.md)
+* [Collecting data from ODBC Data Sources](ODBC.md)
+* [Gathering SAP Table data via SAP RFC](SAP-RFC-Table.md)
