@@ -6,7 +6,7 @@ The BPPI Data Brdige needs some mandatory and basics configuration to be functio
 ## BPPI
 It's mandatory to create a Data Source in the BPPI Repository. At the end of this processus, BPPI provides a token needed for the configuration file.
 
-See § [BPPI Configuration](BPPI-Configuration.md)
+See § [BPPI Configuration](BPPI-Configuration)
 
 ## The configuration file
 Before using the bridge it's mandatory to create a configuration file. This configuration files is at the INI format (with sections and entries). this configuration is file is used in the command line when launching the script (here we use config.ini as configuration file):
@@ -16,7 +16,7 @@ $ python3 bppibridge.py -sourcetype blueprism -configfile {config.ini}
 ### BPPI Access
 Those entries must be specified in the **[bppi]** section:
 * **url** Specifies the BPPI URL (Note, please don't put the last slash at the end of the url)
-* **token** this token is delivered after configuring the BPPI Datasource (Cf. [BPPI Configuration](BPPI-Configuration.md))
+* **token** this token is delivered after configuring the BPPI Datasource (Cf. [BPPI Configuration](BPPI-Configuration))
 * **table** This contains the name of the Repository Table that is already created in the BPPI Repository (if it does exists yet, this table will be created at the first load).
 * **todos** (yes/no) Launch the TO DO in BPPI
 * **todolist** Contains a list of BPPI To do to execute after loading the data (the to do needs to be separated by a comma)
