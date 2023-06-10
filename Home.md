@@ -6,8 +6,8 @@ This project proposes a bridge between Blue Prism Process Intelligence (alias BP
 This is the menu of this documentation/wiki:
 * [Architecture](https://github.com/datacorner/pyBPPIBridge/wiki/Architecture)
 * [Requirements](https://github.com/datacorner/pyBPPIBridge/wiki/Requirements)
-* [Global Configuration](Global-configuration.md)
-* [Gathering logs from the Blue Prism](Blue-Prism.md) (Can gather all the session logs for a specified process)
+* [Global Configuration](Global-configuration)
+* [Gathering logs from the Blue Prism](Blue-Prism) (Can gather all the session logs for a specified process)
 * Importing External CSV file
 * Importing External Excel Spreadsheet (xls, xlsx, xlsm, xlsb, odf, ods and odt)
 * Importing External XES File
