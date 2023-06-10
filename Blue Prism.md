@@ -1,5 +1,8 @@
-# Usage 
-This Data bridge leverages the BPPI API and loads the Blue Prism logs (session) directly into the BPPI Repository. Using this bridge is pretty easy as you just have to launch a command line (CLI).
+# Blue Prism Session log
+This Data bridge leverages the BPPI API and get the Blue Prism logs (from the session) directly into the BPPI Repository. Using this bridge is pretty easy as you just have to launch a command line (CLI).
+
+# Pre-requeisites
+In Blue Prism it's possible to deactivate the trace (log) for each stage (Enabled, Disabled or on Error only), to be able to gather those logs after executing a Blue Prism Process it's mandatory to enable the logs for the stages you want to import into BPPI (Disabling the logs prevents Blue Prism to make some entries in the Blue Prism Reposotory).
 
 # Capabilities
 * Connect directly to the Blue Prism Repository by using an ODBC Connection String (on the BP Repository SQL Server / Read only the log tables)
@@ -50,7 +53,7 @@ Before using the bridge it's mandatory to create a configuration file. This conf
 This access is done via a SQL Server ODBC Connection string.
 Fill out the **[database]** section like this:
 Only two entries are necessary:
-* **connections** specifies the ODBC connection String
+* **connections** specifies the ODBC connection String. ODBC Connection String example: DRIVER={ODBC Driver 18 for SQL Server};SERVER=localhost\SQLEXPRESS;DATABASE=;UID=;PWD=***;ENCRYPT=No
 * **query** specifies the query template to use to query the Blue Prism Repository. don't change it except if you're really sure of what you're doing (at your own risk).
 ```
 [database]
