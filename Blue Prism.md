@@ -1,7 +1,7 @@
 # Blue Prism Session log
 This Data bridge leverages the BPPI API and get the Blue Prism logs (from the session) directly into the BPPI Repository. Using this bridge is pretty easy as you just have to launch a command line (CLI).
 
-# Pre-requeisites
+# Pre-requisites
 In Blue Prism it's possible to deactivate the trace (log) for each stage (Enabled, Disabled or on Error only), to be able to gather those logs after executing a Blue Prism Process it's mandatory to enable the logs for the stages you want to import into BPPI (Disabling the logs prevents Blue Prism to make some entries in the Blue Prism Reposotory).
 
 # Capabilities
