@@ -98,39 +98,16 @@ deltafile=delta.tag
 ```
 
 ### BPPI Access
-The BPPI APIs needs also some configuration. Those entries must be specified in the **[bppi]** section:
-* **url** Specifies the BPPI URL (Note, please don't put the last slash at the end of the url)
-* **token** this token is delivered after configuring the BPPI Datasource (Cf. [BPPI Configuration](BPPI Configuration.md))
-* **table** This contains the name of the Repository Table that is already created in the BPPI Repository (if it does exists yet, this table will be created at the first load).
-* **todos** (yes/no) Launch the TO DO in BPPI
-* **todolist** Contains a list of BPPI To do to execute after loading the data (the to do needs to be separated by a comma)
-```
-[bppi]
-url=https://mybbpiserver.com
-token=******
-table=IFA_BP_Logs
-todos=yes
-todolist=TODO_IFA_BP_Logs
-```
+See the [BPPI Configuration chapter](Global-configuration.md)
 
 ### Log configuration
-It's also possible to configure the way the application logs/trace is managed.
-* **logfolder** Specifies the Log file location (with a slash at the end)
-* **logfilename** Specifies the Log file name
-* **loglevel** (DEBUG|INFO|WARNING|ERROR) Log trace level 
-* **logformat** Log Format (Python format), use a %% to escape the % sign (% is the only character that needs to be escaped) ([see the Python reference](https://docs.python.org/3/library/logging.html))
-```
-[other]
-logfolder=C:\...\Demo\BP Logs\IFA (No Bulk)\
-logfilename=bppi-bridge.log
-loglevel=DEBUG
-logformat=%%(asctime)s|%%(name)s|%%(levelname)s|%%(message)s
-```
+See the [BPPI Configuration chapter](Global-configuration.md)
 
 ### Event management (filtering or renaming)
-The solutions also enables to make some changes in the stages names and also filter out some of them by using their name. 
+See the [BPPI Configuration chapter](Global-configuration.md)
 
-To make that possible it's possible to provide a table (in a csv file) with only two columns:
+The solutions also enables to make some changes in the stages names and also filter out some of them by using their name. To make that possible it's possible to provide a table (in a csv file) with only two columns. When using Blue Prism as a source by default the first column is a combination of several fields which provides the unique identifier of a stage name (see below). This identifier is used to match with the first column.
+
 * First columns contains the name of the real stage name. The format must respect this norm : *{VBO|PROC}/{Process or Object Name}/{Process Page or VBO Action}/{Stage name}*
     * **{VBO|PROC}** means the stage comes from a VBO or a Blue Prism Process
     * **{Process or Object Name}** Process or Object name
