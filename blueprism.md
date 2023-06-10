@@ -2,10 +2,10 @@
 This Data bridge leverages the BPPI API and loads the Blue Prism logs (session) directly into the BPPI Repository. Using this bridge is pretty easy as you just have to launch a command line (CLI).
 
 # Capabilities
-* Can connect directly to the Blue Prism Repository by using an ODBC Connection String (on the BP Repository SQL Server / Read only the log tables)
+* Connect directly to the Blue Prism Repository by using an ODBC Connection String (on the BP Repository SQL Server / Read only the log tables)
 * Gather logs from a selected Blue Prism process (use the processname parameter)
-* Collect only the Blue Prism variable from the list (parameters parameter in the ini file)
-* Include or not the VBO logs (use the includevbo option). By including the VBOs activities it's possible to have a full view of the Process Execution.
+* Can collect the Blue Prism variable values (only the desired ones)
+* Include or not the Objects/VBO logs (use the includevbo option). By including the VBOs activities it's possible to have a full view of the Process Execution.
 * Support BP Unicode or BP Non-Unicode Logs (use the unicode option)
 * Can gather Blue Prism logs data between 2 dates (use the command line todate and/or fromdate). 
 * Support Delta or Full load (use the delta option).
@@ -35,7 +35,7 @@ The Bridge's configuration can be done in several steps:
 ## BPPI
 It's mandatory to create a Data Source in the BPPI Repository. At the end of this processus, BPPI provides a token needed for the configuration file.
 
-See § [BPPI Configuration](bppiconfig.md)
+See § [BPPI Configuration](BPPI Configuration.md)
 
 ## Blue Prism Repository access
 The Bridge must get access to some Blue Prism Repository tables:
@@ -100,7 +100,7 @@ deltafile=delta.tag
 ### BPPI Access
 The BPPI APIs needs also some configuration. Those entries must be specified in the **[bppi]** section:
 * **url** Specifies the BPPI URL (Note, please don't put the last slash at the end of the url)
-* **token** this token is delivered after configuring the BPPI Datasource (Cf. [BPPI Configuration](bppiconfig.md))
+* **token** this token is delivered after configuring the BPPI Datasource (Cf. [BPPI Configuration](BPPI Configuration.md))
 * **table** This contains the name of the Repository Table that is already created in the BPPI Repository (if it does exists yet, this table will be created at the first load).
 * **todos** (yes/no) Launch the TO DO in BPPI
 * **todolist** Contains a list of BPPI To do to execute after loading the data (the to do needs to be separated by a comma)
