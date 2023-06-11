@@ -1,7 +1,7 @@
 # Load from an SAP Table via RFC
 This Data bridge leverages the BPPI API by querying (via SAP RFC) a SAP Table and pushing those query results into a BPPI Repository Table (it's also possible to execute some To Do lists afterwards). Using this bridge is pretty easy as you just have to launch a command line (CLI).
 ## Pre-requisites
-The RFC SDK (NWRFCSDK) must be installed as well as the [pyrfc package](https://sap.github.io/PyRFC) must be deployed.
+The RFC SDK (NWRFCSDK) must be installed as well as the [pyrfc package](https://sap.github.io/PyRFC) must be deployed. The needed libraries can be downloaded on the SAP web site or [here](https://github.com/mramachandrappa/sapnwrfcsdk)
 ## Capabilities
 Get Data from a SAP Table (leverage the RFC_READ_TABLE BAPI) by using the SAP RFC protocol.
 ## Command line
