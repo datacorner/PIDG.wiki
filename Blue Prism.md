@@ -20,6 +20,7 @@ Most of the COE struggle in analysing how their Digital Workers are really perfo
 * Be proactive or just be alerted when for example a process takes too long, or any kind of out of SLA or other abhorrent behaviors
 * Simulate and estimate the impact of a change when changing an automate, adding transformations, redesigns, and optimizations
 
+![image](img/BPDwHc2.png)
 **This solution brings a real answer to those points and takes somes minutes to be set up !**
 
 ## About
