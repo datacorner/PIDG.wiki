@@ -1,10 +1,29 @@
-# Blue Prism Session log
-This Data bridge leverages the BPPI API and get the Blue Prism logs (from the session) directly into the BPPI Repository. Using this bridge is pretty easy as you just have to launch a command line (CLI).
+# Blue Prism Process Health Check
 
-# Pre-requisites
-In Blue Prism it's possible to deactivate the trace (log) for each stage (Enabled, Disabled or on Error only), to be able to gather those logs after executing a Blue Prism Process it's mandatory to enable the logs for the stages you want to import into BPPI (Disabling the logs prevents Blue Prism to make some entries in the Blue Prism Reposotory).
+## Why ?
+This Blue Prism to BPPI bridge leverages the BPPI API and the Blue Prism logs (from the session) to provides all the needed information for investigating and/or monitoring a Blue Prism Process behavior or just reporting some KPIs (technical and/or business). Using this bridge is pretty easy as you just have to launch a command line (CLI).
+![BP Health Check](img/whybpHC.png)
+But why using such bridge like this ?
+* Because the RPA Processes SLAs are at risk ?
+* Maybe because there any critical business or system exceptions we should focus on ?
+* Which BP Digital Worker, BP Processes or VBO are slowing down … 
+Why & where ?
+* What are all the process deviations/exceptions weshould take care of ?
+* Where do the exceptions slip in ?
+* Do we have to alert the business ? But how ?
+* For many other reasons ...
 
-# Capabilities
+Most of the COE struggle in analysing how their Digital Workers are really performing ! For example, it's really hard and needs a lot of effort to:
+* Detect all the bottlenecks, latencies, troubles in their BP automates (for example when an app takes too long to answer, etc.)
+* Easily define and provide concrete KPI and dashboards for their management team 
+* List all the deviations and business/technical exceptions that really happens in practice across their DWs
+* Be proactive or just be alerted when for example a process takes too long, or any kind of out of SLA or other abhorrent behaviors
+* Simulate and estimate the impact of a change when changing an automate, adding transformations, redesigns, and optimizations
+
+**This solution brings a real answer to those points and takes somes minutes to be set up !**
+
+## About
+![image](img/bpDWPerf.png)
 * Connect directly to the Blue Prism Repository by using an ODBC Connection String (on the BP Repository SQL Server / Read only the log tables)
 * Gather logs from a selected Blue Prism process (use the processname parameter)
 * Can collect the Blue Prism variable values (only the desired ones)
@@ -15,7 +34,7 @@ In Blue Prism it's possible to deactivate the trace (log) for each stage (Enable
 * Filter out/remove the selected stage types (For that, just use the stagetypefilters ini parameter an list all the stages types code not desired)
 * Can exclude all the Start and End stages except the First & Last one in the BP parent process (the ones in the Main Page). By this way it removes Starts and Ends potential duplicates (which exists on each pages & VBOs)
 
-## Execute from Command line
+## Execute (from Command line)
 * **-sourcetype** (Mandatory) blueprism
 * **-configfile** (Mandatory) Config file with all configuration details (INI format) / must follow the INI format rules. Example/Template -> See the [config.ini-template](https://github.com/datacorner/pyBPPIBridge/blob/main/config.ini-template) (rename it as an *.ini file)*
 * **-fromdate** [Optional] From Date filtering (Delta load) (Format expected YYYY-MM-DD HH:MM:SS)
@@ -26,30 +45,32 @@ Launch the program in the shell (windows or linux) command line like this:
 $ python3 bppibridge.py -sourcetype blueprism -configfile {config.ini} [-fromdate YYYY-MM-DD HH:MM:SS] [-todate YYYY-MM-DD HH:MM:SS]
 ```
 
-# High level architecture
+## High level architecture
 The solution can be installed anywhere and just need:
 * To have access via ODBC to the Blue Prism Repository
 * To have access to the BPPI server (via its own REST APIs)
 * To have Python 3.10.* installed with the needed packages
 
 ![Architecture](img/bparchitecture.png)
-# Configuration
-The Bridge's configuration can be done in several steps:
-## BPPI
+## Configuration
+The Bridge's configuration can be done in several steps.
+
+### Pre-Requisites
+The Bridge must access to some Blue Prism Repository tables:
+  * **BPASession**
+  * **BPAResource** 
+  * **BPASessionLog_NonUnicode** or **BPASessionLog_Unicode**
+the SQL Server credentials are obviously mandatory, but it's also important to ensure to have the read access privilege to those tables.
+
+*Note: In Blue Prism it's possible to deactivate the trace (log) for each stage (Enabled, Disabled or on Error only), to be able to gather those logs after executing a Blue Prism Process it's mandatory to enable the logs for the stages you want to import into BPPI (Disabling the logs prevents Blue Prism to make some entries in the Blue Prism Reposotory).*
+### BPPI
 It's mandatory to create a Data Source in the BPPI Repository. At the end of this processus, BPPI provides a token needed for the configuration file.
 
 See § [BPPI Configuration](BPPI Configuration.md)
 
-## Blue Prism Repository access
-The Bridge must get access to some Blue Prism Repository tables:
-  * **BPASession**
-  * **BPAResource** 
-  * **BPASessionLog_NonUnicode** or **BPASessionLog_Unicode**
-the SQL Server credentials are obviously mandatory, but it's important to ensure to have the read access privilege to those tables.
-
-## The configuration file (ini)
+### The configuration file (ini)
 Before using the bridge it's mandatory to create a configuration file. This configuration files is at the INI format (with sections and entries).
-### The Blue Prism Repository Access 
+#### The Blue Prism Repository Access 
 This access is done via a SQL Server ODBC Connection string.
 Fill out the **[database]** section like this:
 Only two entries are necessary:
@@ -61,7 +82,7 @@ connectionstring=DRIVER={ODBC Driver 18 for SQL Server};SERVER={server Name}\{DB
 # filename which contains the SQL query 
 query=bplogs.sql
 ```
-### Blue Prism
+#### Blue Prism
 it's possible to configure the way the bridge will gather and manage the Blue Prism logs just by managing theses entries into the **[blueprism]** section:
 * **processname** Specifies the Process Name (only one Process can be investigated currently)
 * **parameters** Here you can put the name of the parameters to gather from the BP log files (into the xmlattributes field). These parameters are in fact the variables which are managed by Blue Prism while executing the Blue Prism Process. Just put a list of those variables separated by a comma.
@@ -100,13 +121,13 @@ delta=yes
 deltafile=delta.tag
 ```
 
-### BPPI Access
+#### BPPI Access
 See the [BPPI Configuration chapter](Global-configuration.md)
 
-### Log configuration
+#### Log configuration
 See the [BPPI Configuration chapter](Global-configuration.md)
 
-### Event management (filtering or renaming)
+#### Event management (filtering or renaming)
 See the [BPPI Configuration chapter](Global-configuration.md)
 
 The solutions also enables to make some changes in the stages names and also filter out some of them by using their name. To make that possible it's possible to provide a table (in a csv file) with only two columns. When using Blue Prism as a source by default the first column is a combination of several fields which provides the unique identifier of a stage name (see below). This identifier is used to match with the first column.
