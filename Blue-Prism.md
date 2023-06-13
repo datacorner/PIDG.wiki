@@ -6,10 +6,9 @@ This Blue Prism to BPPI bridge leverages the BPPI API and the Blue Prism logs (f
 But why using such bridge like this ?
 * Because the RPA Processes SLAs are at risk ?
 * Maybe because there any critical business or system exceptions we should focus on ?
-* Which BP Digital Worker, BP Processes or VBO are slowing down … 
-Why & where ?
-* What are all the process deviations/exceptions weshould take care of ?
-* Where do the exceptions slip in ?
+* Which BP Digital Worker, BP Processes or VBO are slowing down … Why & where ?
+* What are all the process variations or exceptions we should take care of ?
+* Where do the exceptions slip in, fail, slowdown ?
 * Do we have to alert the business ? But how ?
 * For many other reasons ...
 
