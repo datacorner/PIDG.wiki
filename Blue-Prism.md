@@ -1,5 +1,8 @@
 # Blue Prism Process Health Check
 
+## The video ...
+[![All in 10 minutes](img/bpvideo.JPG)](https://www.youtube.com/watch?v=d1RzGNbzgTQ)
+
 ## Why ?
 This Blue Prism to BPPI bridge leverages the BPPI API and the Blue Prism logs (from the session) to provides all the needed information for investigating and/or monitoring a Blue Prism Process behavior or just reporting some KPIs (technical and/or business). Using this bridge is pretty easy as you just have to launch a command line (CLI).
 ![BP Health Check](img/whybpHC.png)
