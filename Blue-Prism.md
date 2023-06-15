@@ -1,6 +1,6 @@
 # Blue Prism Process Health Check
 
-## The video ...
+## The video (click on the image below) ...
 [![All in 10 minutes](img/bpvideo.JPG)](https://www.youtube.com/watch?v=d1RzGNbzgTQ)
 
 ## Why ?
