@@ -11,6 +11,9 @@ Launch the program in the shell (windows or linux) command line like this:
 ```
 $ python3 bppibridge.py -sourcetype odbc -configfile {config.ini}
 ```
+## The 5 mins configuration's stuff in video
+[![All in 10 minutes](img/odbc-config.JPG)](https://www.youtube.com/watch?v=I1KhrjyKC8U)
+
 ## Mandatory parameters in the Configuration file
 Two parameters (in the database section) are mandatory for that specific connection:
 * **connectionstring** specifies the ODBC connection String
