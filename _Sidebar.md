@@ -1,7 +1,7 @@
 * [Architecture](https://github.com/datacorner/pyBPPIBridge/wiki/Architecture)
 * [Requirements](https://github.com/datacorner/pyBPPIBridge/wiki/Requirements)
 * [Global Configuration](Global-configuration)
-* [Gathering logs from the Blue Prism](Blue-Prism)
+* [Gathering logs from Blue Prism](Blue-Prism)
 * [Importing External CSV file](CSV-File)
 * [Importing External Excel Spreadsheet](Excel-File)
 * [Importing External XES File](XES-File)
