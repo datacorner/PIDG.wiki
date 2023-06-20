@@ -29,7 +29,7 @@ Most of the COE struggle in analysing how their Digital Workers are really perfo
 ![image](img/bpDWPerf.png)
 There are 2 ways to gather the Blue Prism logs data:
 * **By Connecting directly to the Blue Prism Repository** using an ODBC Connection String (on the BP Repository SQL Server / Read only the log tables). Of course to make it works the Blue Prism DB Connection is needed and some rights (like read privileges are needed for some log table).
-* **By using the VBO which create the logs when running the Process**. However this usage needs to modify the Blue Prism Process designin adding some actions (VBO) to effectively makes the trace in a separated file.
+* **By using the VBO to generate the logs when running the Process**. However this usage needs to modify the Blue Prism Process designin adding some actions (VBO) to effectively makes the trace in a separated file.
 
 ## About the Direct connectivity to the Blue Prism Repository
 ### Characteristics
