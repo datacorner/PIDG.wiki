@@ -161,7 +161,7 @@ map=no
 maptable=./test/evtmap.csv
 ```
 
-## Using the VBO which create the logs when running the Process
+## Using the VBO to generate the logs when running the BP Process
 ### Characteristics
 If it's not possible to get the DB Access to the Blue Prism Repository, you can also use the vbo (in the vbo folder) to create the needed logs. However this usage needs you modify the Blue Prism Process to add a new Blue Prism Action each time you want to add a new step trace in the process executed.
 
