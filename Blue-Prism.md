@@ -175,27 +175,33 @@ By default the pyBPPIBridgeLog VBO has 2 actions:
 
 ### Log file generated
 The log file generated is a CSV file with the "|" separator basically proposes the 3 BPPI mandatory fields in this order:
-1) timestamp
+1) Timestamp
 2) Timeline ID
 3) Event ID
 
 *Example:*
 ```
-20/06/2023 07:08:32|BenoitCayla-BPEU1189-14076-2006202307083108|Start Process
-20/06/2023 07:08:34|BenoitCayla-BPEU1189-14076-2006202307083108|Open Apps
-20/06/2023 07:09:05|BenoitCayla-BPEU1189-14076-2006202307083108|Get Customer informations
-20/06/2023 07:09:24|BenoitCayla-BPEU1189-14076-2006202307083108|Check Eligibility
-20/06/2023 07:09:33|BenoitCayla-BPEU1189-14076-2006202307083108|Rejected
-20/06/2023 07:09:37|BenoitCayla-BPEU1189-14076-2006202307083108|Finalize
-20/06/2023 07:09:47|BenoitCayla-BPEU1189-14076-2006202307083108|End Process
-20/06/2023 07:12:21|BenoitCayla-BPEU1189-14076-2006202307122112|Start Process
-20/06/2023 07:12:23|BenoitCayla-BPEU1189-14076-2006202307122112|Open Apps
-20/06/2023 07:12:49|BenoitCayla-BPEU1189-14076-2006202307122112|Get Customer informations
-20/06/2023 07:13:08|BenoitCayla-BPEU1189-14076-2006202307122112|Check Eligibility
-20/06/2023 07:13:17|BenoitCayla-BPEU1189-14076-2006202307122112|Rejected
-20/06/2023 07:13:22|BenoitCayla-BPEU1189-14076-2006202307122112|Finalize
-20/06/2023 07:13:31|BenoitCayla-BPEU1189-14076-2006202307122112|End Process
+20/06/2023 07:08:32|BenoitCayla-MYSERVER012-14076-2006202307083108|Start Process
+20/06/2023 07:08:34|BenoitCayla-MYSERVER012-14076-2006202307083108|Open Apps
+20/06/2023 07:09:05|BenoitCayla-MYSERVER012-14076-2006202307083108|Get Customer informations
+20/06/2023 07:09:24|BenoitCayla-MYSERVER012-14076-2006202307083108|Check Eligibility
+20/06/2023 07:09:33|BenoitCayla-MYSERVER012-14076-2006202307083108|Rejected
+20/06/2023 07:09:37|BenoitCayla-MYSERVER012-14076-2006202307083108|Finalize
+20/06/2023 07:09:47|BenoitCayla-MYSERVER012-14076-2006202307083108|End Process
+20/06/2023 07:12:21|BenoitCayla-MYSERVER012-14076-2006202307122112|Start Process
+20/06/2023 07:12:23|BenoitCayla-MYSERVER012-14076-2006202307122112|Open Apps
+20/06/2023 07:12:49|BenoitCayla-MYSERVER012-14076-2006202307122112|Get Customer informations
+20/06/2023 07:13:08|BenoitCayla-MYSERVER012-14076-2006202307122112|Check Eligibility
+20/06/2023 07:13:17|BenoitCayla-MYSERVER012-14076-2006202307122112|Rejected
+20/06/2023 07:13:22|BenoitCayla-MYSERVER012-14076-2006202307122112|Finalize
+20/06/2023 07:13:31|BenoitCayla-MYSERVER012-14076-2006202307122112|End Process
 ```
+
+The **Timeline ID** created by the VBO is built by concatenating :
+* The User Name
+* The Machine Name
+* The PID
+* The Date and Time when the componet has been initialized (when calling the action Init)
 
 ### Loading the BP logs generated into BPPI
 [Loading the generated logs is really simple by using the csv Bridge](CSV-File)
