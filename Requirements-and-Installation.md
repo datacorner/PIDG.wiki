@@ -20,7 +20,7 @@ pip install -r requirements.txt
 ```
 pip install -r requirements.txt
 ```
-4) Create a [BPPI Configuration](BPPI-Configuration)
+4) Create a [BPPI Configuration](BPPI-Configuration) and get an access token from your BPPI Server
 5) According to the datasource, create the right [Configuration](Global-configuration)
 
 Now you can run the Bridge in the command line.
