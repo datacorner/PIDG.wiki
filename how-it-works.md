@@ -16,3 +16,11 @@ graph TD;
     Load-data-in-a-Repository-Table-->Execute-To-Do
 ```
 *Note: the last step is optional.*
+* The first two steps are specifics to the Data source
+* The Bridge gather the data from the data source and then manage to do some transformations (filtering, format change, etc.)
+* The connection to BPPI is done via the Native API interfaces
+* The data are loaded into a Repository table
+* id required a To Do is executed, and can for example load the Repository table into a BPPI Project:
+
+In the example below, the BPPI To Do execute different BPPI Data operations before loading the result into a BPPI Project:
+![](img/operations.png)
