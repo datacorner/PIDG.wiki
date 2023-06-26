@@ -30,7 +30,7 @@ There are 3 differents ways to gather the Blue Prism logs data. You can choose t
 * **[By using the VBO to generate the logs when running the Process](Blue-Prism-vbo)** This usage needs to modify the Blue Prism Process design in adding some actions (VBO) to effectively makes the trace in a separated file. This approach enables any customization as the vbo can be adapted to any needs, and does not need any access to the Blue Prism Repository or the Blue Prism API.
 * **[By using the Blue Prism API (REST)](Blue-Prism-api)** From the Blue Prism 7.x Blue Prism APIs (Restful) which enables to gather the logs after executing a Session. This integration is slower and cannot gather the same level of execution data as the Repository integration however it does not access to the Blue Prism Database (Repository).
 
-# Pros and Cons of each approaches
+# Pros & Cons of each approaches
 | Characteristics  | BP Repository | VBO Uses | BP APIs |
 | :---             |     :---:     |   :---:  | :---:   |
 | DB Access rights | Yes (read on 3 tables)  | No | No |
