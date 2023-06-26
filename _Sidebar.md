@@ -1,5 +1,5 @@
-* [Architecture](https://github.com/datacorner/pyBPPIBridge/wiki/Architecture)
-* [Requirements-and-Installation](https://github.com/datacorner/pyBPPIBridge/wiki/Requirements)
+* [Architecture](Architecture)
+* [Requirements-and-Installation](Requirements-and-Installation)
 * [Global Configuration](Global-configuration)
 * Data Sources supported
    * [Blue Prism](Blue-Prism)
