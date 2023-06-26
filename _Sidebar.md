@@ -3,6 +3,9 @@
 * [Global Configuration](Global-configuration)
 * Data Sources
    * [From Blue Prism](Blue-Prism)
+        * [By Connecting directly to the Blue Prism Repository](Blue-Prism-Repository)
+        * [By using the VBO to generate the logs when running the Process](Blue-Prism-vbo)
+        * [By using the Blue Prism API (REST)](Blue-Prism-api)
    * [From an external CSV file](CSV-File)
    * [From an Excel Spreadsheet](Excel-File)
    * [From an external XES File](XES-File)
