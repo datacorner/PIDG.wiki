@@ -31,3 +31,14 @@ There are 3 differents ways to gather the Blue Prism logs data. You can choose t
 * **[By Connecting directly to the Blue Prism Repository](Blue-Prism-Repository)** Using an ODBC Connection String (on the BP Repository SQL Server / Read only the log tables). Of course to make it works the Blue Prism DB Connection is needed and some rights (like read privileges are needed for some log table).
 * **[By using the VBO to generate the logs when running the Process](Blue-Prism-vbo)** This usage needs to modify the Blue Prism Process design in adding some actions (VBO) to effectively makes the trace in a separated file. This approach enables any customization as the vbo can be adapted to any needs, and does not need any access to the Blue Prism Repository or the Blue Prism API.
 * **[By using the Blue Prism API (REST)](Blue-Prism-api)** From the Blue Prism 7.x Blue Prism APIs (Restful) which enables to gather the logs after executing a Session. This integration is slower and cannot gather the same level of execution data as the Repository integration however it does not access to the Blue Prism Database (Repository).
+
+## Pros and Cons of each approaches
+| Characteristics  | BP Repository | VBO Uses | BP APIs |
+| :---             |     :---:     |   :---:  | :---:   |
+| DB Access rights | Yes (read on 3 tables)  | No | No |
+| Logs data | All logs data (+ variables)  | Custom | Limited |
+| BP API installed | No  | No | Yes |
+| Delta/Full Load | Yes  | No | No |
+| Customization | No  | Yes | No |
+| BP Process Design update needed | No  | Yes | No |
+| BP Process Log configuration (Enable/Disable) dependency | Yes  | No | Yes |
