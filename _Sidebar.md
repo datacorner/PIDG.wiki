@@ -1,5 +1,5 @@
 * [Architecture](Architecture)
-* [Requirements-and-Installation](Requirements-and-Installation)
+* [Requirements and installation](Requirements-and-Installation)
 * [Global Configuration](Global-configuration)
 * Data Sources supported
    * [Blue Prism](Blue-Prism)
