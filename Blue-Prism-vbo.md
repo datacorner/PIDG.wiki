@@ -1,9 +1,8 @@
-
-# Gathering the Blue Prism logs by using a VBO (to generate the logs)
-## Characteristics
+The aim of this page is to describe how to Gather the Blue Prism logs by using a VBO (to generate the logs). Before all, you can download the vbo in the /vbo folder and modify it if needed.
+# Characteristics
 If it's not possible to get the DB Access to the Blue Prism Repository, you can also use the vbo (in the vbo folder) to create the needed logs. However this usage needs you modify the Blue Prism Process to add a new Blue Prism Action each time you want to add a new step trace in the process executed.
 
-## VBO description
+# VBO description
 The vbo provided (pyBPPIBridgeLog) is really simple and can also be modified according to you needs. For example you can decide to add other attributes like the Machine Name, the user, etc. You can also modify its interface to add other new attributes.
 By default the pyBPPIBridgeLog VBO has 2 actions:
 1) **[Init]** it's necessary to call this method at the Process start. It initialize the file where the logs will be created and also build internally the Timeline ID.
@@ -11,7 +10,7 @@ By default the pyBPPIBridgeLog VBO has 2 actions:
 
 ![BP design](img/bp_design.png)
 
-## Log file generated
+# Log file generated
 The log file generated is a CSV file with the "|" separator basically proposes the 3 BPPI mandatory fields in this order:
 1) Timestamp
 2) Timeline ID
@@ -41,7 +40,7 @@ The **Timeline ID** created by the VBO is built by concatenating :
 * The PID
 * The Date and Time when the componet has been initialized (when calling the action Init)
 
-## Loading the BP logs generated into BPPI
+# Loading the BP logs generated into BPPI
 [Loading the generated logs is really simple by using the csv Bridge](CSV-File)
 
 *Note: Don't forget to use the separator option when running the command line.*
