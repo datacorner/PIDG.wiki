@@ -1,7 +1,7 @@
 * [Architecture](Architecture)
 * [Requirements and installation](Requirements-and-Installation)
 * [Global Configuration](Global-configuration)
-* Data Sources supported
+* [Data Sources supported](Data-sources-supported)
    * [Blue Prism](Blue-Prism)
         * [By Connecting directly to the Blue Prism Repository](Blue-Prism-Repository)
         * [By using the VBO to generate the logs when running the Process](Blue-Prism-vbo)
