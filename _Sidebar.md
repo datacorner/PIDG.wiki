@@ -1,4 +1,5 @@
 * [Architecture](Architecture)
+* [How the Bridge works ?](how-it-works)
 * [Requirements and installation](Requirements-and-Installation)
 * [Global Configuration](Global-configuration)
 * [Data Sources supported](Data-sources-supported)
