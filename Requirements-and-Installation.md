@@ -22,4 +22,5 @@ pip install -r requirements.txt
 3) Copy the pyBPPIBridge file into the destination folder (use a release)
 4) Create a [BPPI Configuration](BPPI-Configuration)
 5) According to the datasource, create the right configuration file
-6) Run the Bridge
+
+Now you can run the Bridge in the command line.
