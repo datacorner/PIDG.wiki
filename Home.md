@@ -1,5 +1,3 @@
-# Welcome to the pyBPPIBridge wiki
-
 This project proposes a bridge between Blue Prism Process Intelligence (alias BPPI) and some external data sources (like files, databases, SAP and Blue Prism). Its purpose is to access these external data, collect them and automate their importation into a BPPI instance (cloud or on-prem). By executing a TO DO into the BPPI repository it's also possible to performs some transformations into BPPI and load the result dataset directly in one or several projects. 
 ![BPPI Bridge principle](img/schema.png)
 
