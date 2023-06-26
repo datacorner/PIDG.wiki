@@ -1,19 +1,18 @@
-# Global Configuration
 The BPPI Data Brdige needs some mandatory and basics configuration to be functional. 
 * Some entries must be filled out in the configuration file
     * The BPPI Connectivity for the APIs is mandatory
 
-## BPPI
+# BPPI
 It's mandatory to create a Data Source in the BPPI Repository. At the end of this processus, BPPI provides a token needed for the configuration file.
 
 See § [BPPI Configuration](BPPI-Configuration)
 
-## The configuration file
+# The configuration file
 Before using the bridge it's mandatory to create a configuration file. This configuration files is at the INI format (with sections and entries). this configuration is file is used in the command line when launching the script (here we use config.ini as configuration file):
 ```
 $ python3 bppibridge.py -sourcetype blueprism -configfile {config.ini}
 ```
-### BPPI Access
+## BPPI Access
 Those entries must be specified in the **[bppi]** section:
 * **url** Specifies the BPPI URL (Note, please don't put the last slash at the end of the url)
 * **token** this token is delivered after configuring the BPPI Datasource (Cf. [BPPI Configuration](BPPI-Configuration))
@@ -29,7 +28,7 @@ todos=yes
 todolist=TODO_IFA_BP_Logs
 ```
 
-### Log configuration
+## Log configuration
 It's also possible to configure the way the application logs/trace is managed.
 * **logfolder** Specifies the Log file location (with a slash at the end)
 * **logfilename** Specifies the Log file name
@@ -43,7 +42,7 @@ loglevel=DEBUG
 logformat=%%(asctime)s|%%(name)s|%%(levelname)s|%%(message)s
 ```
 
-### Event management (filtering or renaming)
+## Event management (filtering or renaming)
 The solutions also enables to make some changes in the stages names and also filter out some of them by using their name. To make that possible it's possible to provide a table (in a csv file) with only two columns.
 
 * First columns contains the name of event ID (in the source data)
