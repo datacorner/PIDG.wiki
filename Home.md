@@ -2,6 +2,7 @@ This project proposes a bridge between Blue Prism Process Intelligence (alias BP
 ![BPPI Bridge principle](img/schema.png)
 
 This is the menu of this documentation/wiki:
+* [How the Bridge works ?](how-it-works)
 * [Architecture](https://github.com/datacorner/pyBPPIBridge/wiki/Architecture)
 * [Requirements](https://github.com/datacorner/pyBPPIBridge/wiki/Requirements)
 * [Global Configuration](Global-configuration)
