@@ -1,3 +1,4 @@
+* [Home](home)
 * [How the Bridge works ?](how-it-works)
 * [Architecture](Architecture)
 * [Requirements and installation](Requirements-and-Installation)
