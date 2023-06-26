@@ -15,11 +15,11 @@ pip install -r requirements.txt
 
 # Installation
 1) Install [Python 3.10.x](https://www.python.org/downloads/release/python-3100) if needed
-2) Install or update the requested libraries via the command line:
+2) Download and Copy the pyBPPIBridge file into the destination folder (use a release)
+3) Install or update the requested libraries via the command line:
 ```
 pip install -r requirements.txt
 ```
-3) Copy the pyBPPIBridge file into the destination folder (use a release)
 4) Create a [BPPI Configuration](BPPI-Configuration)
 5) According to the datasource, create the right configuration file
 
