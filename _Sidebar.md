@@ -3,6 +3,7 @@
 * [Architecture](Architecture)
 * [Requirements and installation](Requirements-and-Installation)
 * [Global Configuration](Global-configuration)
+   * [Event Mapping](Event-Mapping)
 * [Data Sources supported](Data-sources-supported)
    * [Blue Prism](Blue-Prism)
         * [By Connecting directly to the Blue Prism Repository](Blue-Prism-Repository)
