@@ -43,22 +43,4 @@ logformat=%%(asctime)s|%%(name)s|%%(levelname)s|%%(message)s
 ```
 
 ## Event management (filtering or renaming)
-The solutions also enables to make some changes in the stages names and also filter out some of them by using their name. To make that possible it's possible to provide a table (in a csv file) with only two columns.
-
-* First columns contains the name of event ID (in the source data)
-* Second columns contains:
-    * The new name (that will appear in BPPI) if there's something filled out. In this case the old (source) evend id is just replaced by this one.
-    * if nothing, this event log (the entire row) is simply removed
-
-in the **[events]** section, you must specify then:
-* **map** (yes|no) if you want this mapping/filtering to happen or not
-* **maptable** filename with the above table
-* **eventcolumn** column name to map from the data source
-
-```
-[events]
-# Map the event names in the source dataset with a event map file (CSV file with two columns)
-map=no
-maptable=./test/evtmap.csv
-eventcolumn={column to map in the data source}
-```
+See § [Event Mapping](Event-Mapping)
