@@ -5,6 +5,8 @@ Currently the bridges loads the data by using the repository first. So after gat
 This way (managing a intermediate step with the BPPI Repository) enables the BPPI administrator to create and add other data operations and also make himself the BPPI mapping (Timeline iD, Event Id and Timestamp).
 
 # Data Pipeline steps
+The Data pipeline follows the *ETL pattern*, that means it first Extract (E) the data from the data source, make some Transformations (T) if needed and lastly Load (L) the result into the BPPI Repository. 
+
 These are the different steps when running the bridge:
 ```mermaid
 graph TD;
