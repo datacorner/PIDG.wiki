@@ -27,7 +27,7 @@ $ pip
 The pip help should appear
 6) Install or update the requested python libraries via the command line:
 ```
-pip install -r requirements.txt
+$ pip install -r requirements.txt
 ```
 7) Create a [BPPI Configuration](BPPI-Configuration) and get an access token from your BPPI Server
 8) According to the datasource, create the [right Data Source configuration file](Data-sources-supported)
