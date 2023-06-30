@@ -4,7 +4,7 @@ This project proposes a bridge between Blue Prism Process Intelligence (alias BP
 This is the menu of this documentation/wiki:
 * [How the Bridge works ?](how-it-works)
 * [Architecture](https://github.com/datacorner/pyBPPIBridge/wiki/Architecture)
-* [Requirements](https://github.com/datacorner/pyBPPIBridge/wiki/Requirements)
+* [Requirements & Installation](https://github.com/datacorner/pyBPPIBridge/wiki/Requirements)
 * [Global Configuration](Global-configuration)
 * [Gathering logs from the Blue Prism](Blue-Prism)
 * [Importing External CSV file](CSV-File)
