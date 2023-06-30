@@ -1,7 +1,7 @@
 * [Home](home)
 * [How the Bridge works ?](how-it-works)
 * [Architecture](Architecture)
-* [Requirements and installation](Requirements-and-Installation)
+* [Requirements & Installation](Requirements-and-Installation)
 * [Global Configuration](Global-configuration)
    * [Event Mapping](Event-Mapping)
 * [Data Sources supported](Data-sources-supported)
