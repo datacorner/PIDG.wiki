@@ -17,19 +17,32 @@ pip install -r requirements.txt
 1) Install [Python 3.10.x](https://www.python.org/downloads/release/python-3100) if needed
 2) Download and Copy the pyBPPIBridge file into the destination folder (dowload the latest release from Github <Release Tags>). and unzip the content in your chosen directory (for example C:\pyBPPIBridge)
 3) Open a command line and go into the new folder, for example:
-```
+```bash
 $ C:\pyBPPIBridge
 ```
 5) Verify pip is well installed by launching pip in the command line:
-```
+```bash
 $ pip
 ```
 The pip help should appear
 6) Install or update the requested python libraries via the command line:
-```
+```bash
 $ pip install -r requirements.txt
 ```
 7) Create a [BPPI Configuration](BPPI-Configuration) and get an access token from your BPPI Server
 8) According to the datasource, create the [right Data Source configuration file](Data-sources-supported)
 
-Now you can run the Bridge via the command line.
+Now you can run the Bridge via the command line by using the sample [bppiBridge.py](https://github.com/datacorner/pyBPPIBridge/blob/main/bppibridge.py).
+
+You can also customize the way you need to call the Bridge. You need to first get the configuration (from the command line and the INI config file), then you just run the Bridge by using the pipelineFactory class like below:
+```python
+import argparse
+from pipelines.pipelineFactory import pipelineFactory
+from utils.configuration import configuration
+
+if __name__ == "__main__":
+	# Get configuration from cmdline & ini file
+	config, src = configuration.fromCmdLine(argparse.ArgumentParser())
+	# Process 
+	pipelineFactory(src, config).createAndExecute()
+  ```
