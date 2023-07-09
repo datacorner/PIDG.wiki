@@ -33,12 +33,13 @@ $ pip install -r requirements.txt
 7) Create a [BPPI Configuration](BPPI-Configuration) and get an access token from your BPPI Server
 8) According to the datasource, create the [right Data Source configuration file](Data-sources-supported)
 
-## By [using pyPI](https://pypi.org/project/pyBPPIBridge/)
+## By using pyPI
 1) Install [Python 3.10.x](https://www.python.org/downloads/release/python-3100) if needed
 2) Open a command line and go into the new folder, for example:
 ```bash
 $ pip install pyBPPIBridge
 ```
+*Note: visit the [pyPI website here](https://pypi.org/project/pyBPPIBridge/)*
 
 Now you can run the Bridge via the command line by using the sample [bppiBridge.py](https://github.com/datacorner/pyBPPIBridge/blob/main/bppibridge.py).
 
