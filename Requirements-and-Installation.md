@@ -13,7 +13,8 @@ pip install -r requirements.txt
 * For the SAP connectivity. The RFC SDK (NWRFCSDK) must be installed and the [pyrfc package](https://sap.github.io/PyRFC) deployed as well.
 * The configuration file [config.ini-template](https://github.com/datacorner/pyBPPIBridge/blob/main/config.ini-template) is mandatory for ODBC and Blue Prism Connection. When the data source is a CSV file all needed parameters are passed through the command line.
 
-# Installation
+# Installation 
+## Download from Github
 1) Install [Python 3.10.x](https://www.python.org/downloads/release/python-3100) if needed
 2) Download and Copy the pyBPPIBridge file into the destination folder (dowload the latest release from Github <Release Tags>). and unzip the content in your chosen directory (for example C:\pyBPPIBridge)
 3) Open a command line and go into the new folder, for example:
@@ -31,6 +32,13 @@ $ pip install -r requirements.txt
 ```
 7) Create a [BPPI Configuration](BPPI-Configuration) and get an access token from your BPPI Server
 8) According to the datasource, create the [right Data Source configuration file](Data-sources-supported)
+
+## By [using pyPI](https://pypi.org/project/pyBPPIBridge/)
+1) Install [Python 3.10.x](https://www.python.org/downloads/release/python-3100) if needed
+2) Open a command line and go into the new folder, for example:
+```bash
+$ pip install pyBPPIBridge
+```
 
 Now you can run the Bridge via the command line by using the sample [bppiBridge.py](https://github.com/datacorner/pyBPPIBridge/blob/main/bppibridge.py).
 
