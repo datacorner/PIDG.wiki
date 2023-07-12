@@ -14,6 +14,21 @@ pip install -r requirements.txt
 * The configuration file [config.ini-template](https://github.com/datacorner/pyBPPIBridge/blob/main/config.ini-template) is mandatory for ODBC and Blue Prism Connection. When the data source is a CSV file all needed parameters are passed through the command line.
 
 # Installation 
+
+## By using pyPI
+1) Install [Python 3.10.x](https://www.python.org/downloads/release/python-3100) if needed
+2) Open a command line and go into the new folder, for example:
+```bash
+$ pip install pyBPPIBridge
+```
+*Note: visit the [pyPI website here](https://pypi.org/project/pyBPPIBridge/)*
+
+3) run the bridge by typing in the command line the bppibridge entry point:
+**Example:**
+```bash
+$ bppibridge -sourcetype csv -configfile /home/benoit/git/pyBPPIBridge/config.ini -filename /home/benoit/git/pyBPPIBridge/tests/test.csv
+```
+
 ## Download from Github
 1) Install [Python 3.10.x](https://www.python.org/downloads/release/python-3100) if needed
 2) Download and Copy the pyBPPIBridge file into the destination folder (dowload the latest release from Github <Release Tags>). and unzip the content in your chosen directory (for example C:\pyBPPIBridge)
@@ -33,15 +48,7 @@ $ pip install -r requirements.txt
 7) Create a [BPPI Configuration](BPPI-Configuration) and get an access token from your BPPI Server
 8) According to the datasource, create the [right Data Source configuration file](Data-sources-supported)
 
-## By using pyPI
-1) Install [Python 3.10.x](https://www.python.org/downloads/release/python-3100) if needed
-2) Open a command line and go into the new folder, for example:
-```bash
-$ pip install pyBPPIBridge
-```
-*Note: visit the [pyPI website here](https://pypi.org/project/pyBPPIBridge/)*
-
-Now you can run the Bridge via the command line by using the sample [bppiBridge.py](https://github.com/datacorner/pyBPPIBridge/blob/main/bppibridge.py).
+9) Now you can run the Bridge via the command line by using the sample [bppiBridge.py](https://github.com/datacorner/pyBPPIBridge/blob/main/bppibridge.py).
 
 You can also customize the way you need to call the Bridge. You need to first get the configuration (from the command line and the INI config file), then you just run the Bridge by using the pipelineFactory class like below:
 ```python
@@ -54,4 +61,4 @@ if __name__ == "__main__":
 	config, src = configuration.fromCmdLine(argparse.ArgumentParser())
 	# Process 
 	pipelineFactory(src, config).createAndExecute()
-  ```
+```
