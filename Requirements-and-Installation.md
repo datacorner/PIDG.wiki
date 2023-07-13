@@ -17,7 +17,7 @@ pip install -r requirements.txt
 
 ## By using pyPI
 1) Install [Python 3.10.x](https://www.python.org/downloads/release/python-3100) if needed
-2) Open a command line and go into the new folder, for example:
+2) Open a command line and install the bridge via pip
 ```bash
 $ pip install pyBPPIBridge
 ```
