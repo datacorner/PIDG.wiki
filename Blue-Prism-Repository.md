@@ -51,7 +51,8 @@ This access is done via a SQL Server ODBC Connection string.
 Fill out the **[database]** section like this:
 Only two entries are necessary:
 * **connections** specifies the ODBC connection String. ODBC Connection String example: DRIVER={ODBC Driver 18 for SQL Server};SERVER=localhost\SQLEXPRESS;DATABASE=;UID=;PWD=***;ENCRYPT=No
-* **query** specifies the query template to use to query the Blue Prism Repository. don't change it except if you're really sure of what you're doing (at your own risk).
+* **query** specifies the query template to use to query the Blue Prism Repository ([see/copy here](https://github.com/datacorner/pyBPPIBridge/blob/main/config-samples/bplogs.sql)). 
+*Note: It's highly recommended to not change it except if you're really sure of what you're doing (at your own risk) ;-)*
 ```
 [database]
 connectionstring=DRIVER={ODBC Driver 18 for SQL Server};SERVER={server Name}\{DB Instance};DATABASE={DB Name};UID={Username};PWD={Password};ENCRYPT=No
